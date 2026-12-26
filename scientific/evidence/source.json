@@ -1,0 +1,25 @@
+{
+  "model": "allenai/scibert_scivocab_uncased",
+  "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+  "files": {
+    "config.json": {
+      "size": 385,
+      "blob": "e7e5a29ad0904cb11c014ce669b56d07c19997cf",
+      "sha256": "488e7dbd68e27a38337ecb16358810da6df4226ac3b8880a0fde44bfdc37ccf0"
+    },
+    "pytorch_model.bin": {
+      "size": 442221694,
+      "blob": "f9db6cb3e7fd83b36befd4014119fb22bc36066a",
+      "sha256": "e492944d88ac97dee6baa547671d3c526a3d067676883efb058311f4e5882e1a"
+    },
+    "vocab.txt": {
+      "size": 227845,
+      "blob": "8a2c6673dbaca55493a7449f60f0bf6c18a7e107",
+      "sha256": "f0a650346e51ede8996710f79ba65d83fdb8da05b159f17037b74ba4e3a36c6f"
+    }
+  },
+  "license": "Apache-2.0",
+  "license_reference": "https://github.com/allenai/scibert/blob/master/LICENSE.txt",
+  "model_terms": "https://huggingface.co/allenai/scibert_scivocab_uncased/discussions/1",
+  "paper": "https://aclanthology.org/D19-1371/"
+}

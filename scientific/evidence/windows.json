@@ -1,0 +1,49 @@
+{
+  "model": "allenai/scibert_scivocab_uncased",
+  "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+  "original": {
+    "config.json": "488e7dbd68e27a38337ecb16358810da6df4226ac3b8880a0fde44bfdc37ccf0",
+    "pytorch_model.bin": "e492944d88ac97dee6baa547671d3c526a3d067676883efb058311f4e5882e1a",
+    "vocab.txt": "f0a650346e51ede8996710f79ba65d83fdb8da05b159f17037b74ba4e3a36c6f"
+  },
+  "width": 384,
+  "margin": 40,
+  "shifts": [
+    0,
+    151
+  ],
+  "views": {
+    "train-0": {
+      "sha256": "85fe7959f6b548ac5d00b6f0f65d2368cc563b594db8ad7ca77e3702061dfa8b",
+      "rows": 2082,
+      "count": 551842,
+      "labelled": true,
+      "paper_count": 80,
+      "unknown_pieces_with_context": 1373
+    },
+    "train-1": {
+      "sha256": "d7251f89d9a7c96d3c844c8c19ddd1026e19cfbcb11d534288f24611ff802e3a",
+      "rows": 2124,
+      "count": 551842,
+      "labelled": true,
+      "paper_count": 80,
+      "unknown_pieces_with_context": 1350
+    },
+    "dev-0": {
+      "sha256": "1b4b3d4843f56d9ec00b709612934eccf07802f00a682268ad59cf5ca13ff3ce",
+      "rows": 290,
+      "count": 76423,
+      "labelled": false,
+      "paper_count": 10,
+      "unknown_pieces_with_context": 61
+    },
+    "dev-1": {
+      "sha256": "64d67eb9600a78c22afffe74381246d0d9a3d6c7047c7459ede5efd6003c238c",
+      "rows": 295,
+      "count": 76423,
+      "labelled": false,
+      "paper_count": 10,
+      "unknown_pieces_with_context": 48
+    }
+  }
+}

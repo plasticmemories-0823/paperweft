@@ -1,0 +1,44 @@
+{
+  "split": "GSAP-ERE labelled validation",
+  "task": "ERE",
+  "documents": 10,
+  "recipe": "d10a59dacd70b6f6f4f6fd851f6784cb1e7283d6af4f46c00a73f051e760b398",
+  "metrics": {
+    "ner": {
+      "tp": 5289,
+      "proposed": 6984,
+      "gold": 6717,
+      "precision": 0.7573024054982818,
+      "recall": 0.7874050915587316,
+      "f1": 0.7720604335449968
+    },
+    "ner_exact": {
+      "tp": 4792,
+      "proposed": 6984,
+      "gold": 6717,
+      "precision": 0.6861397479954181,
+      "recall": 0.7134137263659371,
+      "f1": 0.6995109845996642
+    },
+    "re_plus": {
+      "tp": 1585,
+      "proposed": 2780,
+      "gold": 3811,
+      "precision": 0.5701438848920863,
+      "recall": 0.4159013382314353,
+      "f1": 0.4809588833257472
+    },
+    "re_plus_exact": {
+      "tp": 1379,
+      "proposed": 2780,
+      "gold": 3811,
+      "precision": 0.4960431654676259,
+      "recall": 0.36184728417738127,
+      "f1": 0.4184494006979214
+    }
+  },
+  "device": "cuda",
+  "batch": 6,
+  "chunk": 10,
+  "threads": 1
+}

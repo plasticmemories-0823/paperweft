@@ -1,0 +1,45 @@
+{
+  "device": "cuda",
+  "epochs": [
+    {
+      "stage": "epoch",
+      "seconds": 122.516,
+      "epoch": 1,
+      "step": 347,
+      "words": 551842,
+      "mean_loss": 1.0016636
+    },
+    {
+      "stage": "epoch",
+      "seconds": 238.937,
+      "epoch": 2,
+      "step": 701,
+      "words": 551842,
+      "mean_loss": 0.4401063
+    },
+    {
+      "stage": "epoch",
+      "seconds": 367.812,
+      "epoch": 3,
+      "step": 1048,
+      "words": 551842,
+      "mean_loss": 0.3246257
+    },
+    {
+      "stage": "epoch",
+      "seconds": 485.5,
+      "epoch": 4,
+      "step": 1402,
+      "words": 551842,
+      "mean_loss": 0.26135
+    }
+  ],
+  "reader_sha256": "041475b4179370bb2a4cf5b11af2201bd2dd77f09419ce3440f6dc050d99e3ea",
+  "full_elapsed_s": 495.234,
+  "first_view_reload_error": 0.0,
+  "sampled_temperature_c": 78.63,
+  "peak_training_allocated_mib": 2390,
+  "upstream_tests": 61,
+  "extension_tests": 19,
+  "environment_lock": "356ad8bde06abc1defa58962e1b0867bd2d2aed6600921b678a4039db5af0db8"
+}

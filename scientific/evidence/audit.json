@@ -1,0 +1,119 @@
+{
+  "lock": "356ad8bde06abc1defa58962e1b0867bd2d2aed6600921b678a4039db5af0db8",
+  "weights": "041475b4179370bb2a4cf5b11af2201bd2dd77f09419ce3440f6dc050d99e3ea",
+  "paired_per_article": true,
+  "independent_bootstraps": 12,
+  "articles": 10,
+  "draws": 4096,
+  "seed": 7121,
+  "cached": {
+    "digest": "35ee38580bf1594719b8746f7e597bc88f2b5ef1a01e44cb9c354d771ff9ca06",
+    "ner": {
+      "comment": "Local labelled validation only",
+      "can_advance": false,
+      "f1_before": 0.7747309450095827,
+      "f1_after": 0.7829593782079484,
+      "delta": 0.008228433198365637,
+      "exact_delta": 0.013926537572678366,
+      "gates": {
+        "minimum_gain": true,
+        "minimum_vs_history": true,
+        "paper_majority": true,
+        "all_omissions_positive": true,
+        "exact_change_limit": true
+      },
+      "wins": 9,
+      "losses": 1,
+      "ties": 0,
+      "paired_95": [
+        -0.0009947385661878,
+        0.013018721482184595
+      ],
+      "leave_one_out_range": [
+        0.0059918294598602095,
+        0.011265742619597785
+      ]
+    },
+    "ere": {
+      "comment": "Local labelled validation only",
+      "can_advance": false,
+      "f1_before": 0.48058252427184467,
+      "f1_after": 0.4796476306196841,
+      "delta": -0.0009348936521605955,
+      "exact_delta": -0.002225902157628412,
+      "gates": {
+        "minimum_gain": false,
+        "minimum_vs_history": false,
+        "paper_majority": false,
+        "all_omissions_positive": false,
+        "exact_change_limit": true
+      },
+      "wins": 3,
+      "losses": 7,
+      "ties": 0,
+      "paired_95": [
+        -0.004941443521650282,
+        0.003127975939954092
+      ],
+      "leave_one_out_range": [
+        -0.0023865160067292335,
+        0.0001326741710710455
+      ]
+    }
+  },
+  "replay": {
+    "digest": "fab9244720b117c00e8f8eaafba8555bcc978e2eff69a4a8433fb129e8f181be",
+    "ner": {
+      "comment": "Local labelled validation only",
+      "can_advance": true,
+      "f1_before": 0.7744693396226415,
+      "f1_after": 0.7827616534740546,
+      "delta": 0.008292313851413047,
+      "exact_delta": 0.014013563567923937,
+      "gates": {
+        "minimum_gain": true,
+        "minimum_vs_history": true,
+        "paper_majority": true,
+        "all_omissions_positive": true,
+        "exact_change_limit": true
+      },
+      "wins": 9,
+      "losses": 1,
+      "ties": 0,
+      "paired_95": [
+        -0.0007663197957721857,
+        0.01303909421162025
+      ],
+      "leave_one_out_range": [
+        0.006206138540230222,
+        0.011327672226122298
+      ]
+    },
+    "ere": {
+      "comment": "Local labelled validation only",
+      "can_advance": false,
+      "f1_before": 0.4809588833257472,
+      "f1_after": 0.47956237653851996,
+      "delta": -0.0013965067872272474,
+      "exact_delta": -0.002707112291904068,
+      "gates": {
+        "minimum_gain": false,
+        "minimum_vs_history": false,
+        "paper_majority": false,
+        "all_omissions_positive": false,
+        "exact_change_limit": true
+      },
+      "wins": 3,
+      "losses": 7,
+      "ties": 0,
+      "paired_95": [
+        -0.0051602322723301175,
+        0.003145128380480311
+      ],
+      "leave_one_out_range": [
+        -0.003007466787182611,
+        -0.00027172702864897147
+      ]
+    }
+  }
+}

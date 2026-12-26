@@ -1,0 +1,144 @@
+{
+  "split": "GSAP-ERE labelled validation",
+  "documents": 10,
+  "baseline": {
+    "ner": 0.768220429723749,
+    "re_plus": 0.44566751340671745,
+    "ner_exact": 0.677707188236134,
+    "re_plus_exact": 0.3765170759243579
+  },
+  "variants": {
+    "plain": {
+      "recipe_sha256": "51d737ab213ad875b6c58fefd76c1988dfc4b8854567c7568e6fdc97bb75f9a5",
+      "selected": {
+        "ner": 0.7697784235379586,
+        "re_plus": 0.4731699984969187,
+        "ner_exact": 0.69698510715583,
+        "re_plus_exact": 0.4070344205621524
+      },
+      "decision_leave_one_out": {
+        "ner": 0.7686961557952653,
+        "re_plus": 0.4642088652990963,
+        "ner_exact": 0.6945630927387244,
+        "re_plus_exact": 0.39908191077320326
+      },
+      "wins_over_tree": {
+        "ner": 7,
+        "re_plus": 10,
+        "ner_exact": 10,
+        "re_plus_exact": 10
+      },
+      "paired_delta_q025": {
+        "ner": -0.004228584119857368,
+        "re_plus": 0.019101199804127618,
+        "ner_exact": 0.0145500548673681,
+        "re_plus_exact": 0.022217619697877687
+      },
+      "paired_delta_q975": {
+        "ner": 0.00904829091091118,
+        "re_plus": 0.04124360402653618,
+        "ner_exact": 0.02865256540599033,
+        "re_plus_exact": 0.04362712040093643
+      }
+    },
+    "gap": {
+      "recipe_sha256": "61f8e8e2be90f95630191324b3e789af63150a55b7a56ec151b803046da84737",
+      "selected": {
+        "ner": 0.7724298385924094,
+        "re_plus": 0.47995466779997165,
+        "ner_exact": 0.6998691289806602,
+        "re_plus_exact": 0.4122396940076498
+      },
+      "decision_leave_one_out": {
+        "ner": 0.7703175065540344,
+        "re_plus": 0.4684014869888476,
+        "ner_exact": 0.6969123215846199,
+        "re_plus_exact": 0.4020589076351158
+      },
+      "wins_over_tree": {
+        "ner": 6,
+        "re_plus": 10,
+        "ner_exact": 9,
+        "re_plus_exact": 9
+      },
+      "paired_delta_q025": {
+        "ner": -0.00033923858934462037,
+        "re_plus": 0.02256320076084086,
+        "ner_exact": 0.01586863215157537,
+        "re_plus_exact": 0.023791745637101853
+      },
+      "paired_delta_q975": {
+        "ner": 0.010591201571566011,
+        "re_plus": 0.04328766701140033,
+        "ner_exact": 0.0320083661772695,
+        "re_plus_exact": 0.04445036593916462
+      },
+      "fixed_entities_vs_plain": {
+        "configurations": 24,
+        "wins": 24,
+        "ties": 0,
+        "minimum": 0.00018326906189147785,
+        "median": 0.004613635247099762,
+        "maximum": 0.013718326792696856
+      },
+      "all_profiles_vs_plain": {
+        "configurations": 120,
+        "wins": 118,
+        "ties": 0,
+        "minimum": -0.0003237715452086287,
+        "median": 0.005557006932732866,
+        "maximum": 0.013718326792696856
+      }
+    },
+    "both": {
+      "recipe_sha256": "d10a59dacd70b6f6f4f6fd851f6784cb1e7283d6af4f46c00a73f051e760b398",
+      "selected": {
+        "ner": 0.772196261682243,
+        "re_plus": 0.48058252427184467,
+        "ner_exact": 0.6996203271028038,
+        "re_plus_exact": 0.41808252427184467
+      },
+      "decision_leave_one_out": {
+        "ner": 0.771732788798133,
+        "re_plus": 0.4747128151573922,
+        "ner_exact": 0.699095682613769,
+        "re_plus_exact": 0.41235267790541547
+      },
+      "wins_over_tree": {
+        "ner": 7,
+        "re_plus": 10,
+        "ner_exact": 10,
+        "re_plus_exact": 10
+      },
+      "paired_delta_q025": {
+        "ner": -0.0017842092024515227,
+        "re_plus": 0.02368769576138397,
+        "ner_exact": 0.016833677180126003,
+        "re_plus_exact": 0.0318785953409847
+      },
+      "paired_delta_q975": {
+        "ner": 0.011774045528997856,
+        "re_plus": 0.050404532323823754,
+        "ner_exact": 0.03133634361066755,
+        "re_plus_exact": 0.055524222165915106
+      },
+      "fixed_entities_vs_plain": {
+        "configurations": 24,
+        "wins": 24,
+        "ties": 0,
+        "minimum": 5.137558118650798e-06,
+        "median": 0.006695956478126014,
+        "maximum": 0.014071262344726831
+      },
+      "all_profiles_vs_plain": {
+        "configurations": 120,
+        "wins": 119,
+        "ties": 0,
+        "minimum": -3.230097998868642e-05,
+        "median": 0.00971029246545671,
+        "maximum": 0.01734979826868166
+      }
+    }
+  },
+  "scope": "All grid comparisons share the same papers."
+}

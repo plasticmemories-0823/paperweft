@@ -1,0 +1,210 @@
+# PaperWeft
+
+PaperWeft reads an ML paper and extracts a typed graph of models, methods,
+datasets and tasks. For example, the sentence “We trained Atlas on River and
+evaluated it on Delta” calls for two different edges from the same model.
+PaperWeft learns to distinguish those edges while deciding which words belong
+to each entity.
+
+This repository implements both [IE4ML 2027](https://www.codabench.org/competitions/18734/)
+tasks. It includes the training code, validation protocol, offline inference
+and submission checker. The [system description](docs/system.md) explains the
+models and external resources. The [validation report](docs/validation.md)
+describes the original system. The [SciBERT experiment](scientific/README.md)
+tests the same change on both tasks and explains why we kept it only for NER.
+
+| Frozen deployment replay on GSAP-ERE validation | Overlap F1 | Exact F1 |
+| --- | ---: | ---: |
+| [Named entities, two original taggers](docs/results/ner-replay.json) | 0.77447 | 0.69472 |
+| [Named entities, two original taggers plus SciBERT](scientific/evidence/replay.json) | **0.78276** | **0.70874** |
+| [Relations with typed endpoints](docs/results/ere-replay.json) | 0.48096 | 0.41845 |
+
+These are local validation scores from the complete inference path. Each
+replay used the original article tokens and reloaded every required model.
+The three-reader NER model found 86 more overlapping mentions and made ten
+fewer false detections. It improved overlap F1 on nine of ten papers. The
+[paired 95% interval](scientific/evidence/audit.json) for the change includes
+zero. On the relation task the same change reduced overlap F1 to 0.47956.
+
+| Goal | Start here |
+| --- | --- |
+| Reproduce NER from newly trained checkpoints | [Independent training and inference](scientific/RETRAINED.md) |
+| Inspect or replay the frozen NER pipeline | [Original experiment](scientific/EXPERIMENT.md) |
+| Reproduce relation extraction or the original NER control | [Base experiment](#reproduce-the-experiment) |
+
+## Resources and development assistance
+
+PaperWeft uses the [GSAP-ERE corpus](https://doi.org/10.60914/c4c1d-s0587)
+and [vocabulary](https://github.com/ottowg/gsap-ere/blob/main/vocabulary.json),
+the [ModernBERT-base encoder](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8)
+and LightGBM. The NER extension adds [SciBERT](https://huggingface.co/allenai/scibert_scivocab_uncased/tree/24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1)
+with its own scientific vocabulary. [Encoder provenance](scientific/EXPERIMENT.md#source-and-permissions)
+describes the conversion checks. The [system description](docs/system.md) lists each base resource's
+role and the data splits. The [dependency list](requirements.txt) gives
+the software versions.
+
+OpenAI Codex assisted with implementation, running and comparing experiments,
+testing, packaging and drafting this documentation. The prediction program
+processes the supplied tokens with the trained models and writes the results
+automatically. It makes no calls to Codex or hosted language models.
+Competition annotations are never added or corrected by hand.
+
+```mermaid
+flowchart LR
+    A[Tokenized article] --> B[Two shifted window views]
+    B --> C[Two ModernBERT taggers]
+    A --> S[SciBERT word-level scores]
+    S --> V[Mean of three readers at each word]
+    C --> V
+    V --> E[NER phrase boundaries and peaks]
+    C --> D[Two-reader mention candidates]
+    B --> F[Joint token and pair encoder]
+    D --> G[Candidate span pairs]
+    F --> H[Directed relation votes]
+    G --> H
+    G --> I[Lexical tree ensemble]
+    H --> J[Confidence-weighted edge selection]
+    I --> J
+    J --> K[Entities and relations for ERE]
+```
+
+## Why a phrase needs two thresholds
+
+A tagger may recognize the middle of a phrase with high confidence and hesitate
+at its edges. A single cutoff then either trims the phrase or includes weak
+fragments elsewhere. We first collect connected words above a lower cutoff.
+We keep the whole phrase when at least one interior word passes a second cutoff
+for the **same type**. A separate start score can split adjacent mentions.
+When a relation strongly supports both endpoints, its endpoints can also survive.
+
+On ten labelled GSAP-ERE validation papers, changing only the mention decoder
+with two fixed taggers gave the following local scores.
+
+| Entity decoder | Overlap F1 | Exact F1 |
+| --- | ---: | ---: |
+| Single threshold | 0.76716 | 0.66720 |
+| Phrase peaks | 0.77329 | 0.69479 |
+| Phrase peaks and article-local repetition | 0.77473 | 0.69542 |
+
+These rows isolate entity decoding on cached validation outputs. Reloading the
+two models and running the complete NER entry point on the same papers gave
+**0.77447 overlap F1** and **0.69472 exact F1**. The operating points were
+explored on these papers. Final competition scores require separate evaluation
+on the organizers' 28 unseen articles.
+
+## Reproduce the experiment
+
+Use Python 3.12 in a clean environment. Install a PyTorch 2.8.0 build suitable
+for the machine. The reference runs used CUDA 12.8 with BF16. Commands below
+run from the repository root.
+
+```sh
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s tests -v
+python -B -m study.reproduce runs/reference --variant both --dry-run train --fetch
+```
+
+The test suite uses synthetic documents. The last command prints the exact
+training commands without downloading files or running models. The complete
+run uses a fresh work directory and runs one stage at a time. Training a joint
+model also prepares the standalone NER recipe. To reproduce only NER, choose
+`--variant ner` instead.
+
+```sh
+python -B -m study.reproduce runs/reference --variant both --device cuda --temperature 76 train --fetch
+```
+
+Training regenerates the task-specific weights and binds the resulting recipes
+to local model digests. The [aggregate report](docs/results/contexts.json)
+records the reference run. Use your own run's recipes for inference.
+
+GPU temperature control uses `nvidia-smi` for physical GPU 0 and pauses between
+batches when the limit is reached. Omit the flag on other configurations.
+To run on a CPU, choose `--device cpu` and omit `--temperature`. Full training
+on a CPU can take considerably longer. To resume an interrupted experiment,
+inspect the printed stage list and run individual commands for missing stages
+with fresh output paths. Checkpoints contain weights for inference. Restart
+an interrupted training stage from its fixed seed to restore its optimizer
+schedule.
+
+### Asset downloads and offline setup
+
+The optional `--fetch` flag requests six public files over HTTPS. The downloader
+checks the server certificate, hostname, file size and pinned SHA-256 digest.
+It starts each retry at the original public URL. It makes at most three
+attempts per file for timeouts, temporary DNS failures, interrupted transfers,
+unexpected TLS EOF or HTTP 408, 429, 500, 502, 503 and 504. The usual waits
+are one and two seconds. A numeric `Retry-After` can extend a wait to 30 seconds.
+Longer or date-based requests stop the download. Certificate failures, size
+violations and digest mismatches also stop it immediately. A temporary file
+becomes visible at the final path only after verification. An existing file
+is checked in place and never overwritten.
+
+If a source remains unavailable or the destination cannot create hard links,
+place the public files in these directories manually. Keep the original bytes.
+
+| Directory | Required files | Source |
+| --- | --- | --- |
+| `runs/reference/data/` | `train.jsonl`, `dev.jsonl` | [GSAP-ERE](https://doi.org/10.60914/c4c1d-s0587) |
+| `runs/reference/data/` | `vocabulary.json` | [GSAP vocabulary](https://raw.githubusercontent.com/ottowg/gsap-ere/main/vocabulary.json) |
+| `runs/reference/base/` | `config.json`, `tokenizer.json`, `model.safetensors` | [Pinned ModernBERT-base revision](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8) |
+
+The corpus file `dev.jsonl` is **labelled validation**. CodaBench development
+documents belong only in the inference step. The first command below verifies
+all six local digests without fetching anything. The second runs training
+from those verified files after the Python dependencies are installed.
+
+```sh
+python -B -m study.assets runs/reference/data runs/reference/base
+python -B -m study.reproduce runs/reference --variant both --device cuda --temperature 76 train
+```
+
+The expected digests are in [study/assets.py](study/assets.py),
+[paperweft/corpus.py](paperweft/corpus.py) and
+[paperweft/windows.py](paperweft/windows.py). Keep private task files under
+`inputs/` and generated artifacts under `runs/`. Neither login details nor
+signed URLs belong in source control.
+
+## Create an upload
+
+For **three-reader NER**, follow the [paired audit and NER entry point](scientific/EXPERIMENT.md#standalone-ner-replay).
+For the **two-reader NER control** or **joint ERE**, use the commands below.
+
+Supply the unlabelled input ZIP or JSONL from the relevant CodaBench phase.
+These examples use the entity-only decoder for NER and the joint decoder
+for ERE. The joint variant must match the training run. Choose a fresh output
+directory for each phase.
+
+```sh
+python -B -m study.reproduce runs/reference --variant ner --device cuda --temperature 76 predict development inputs/ie4ml-development-input.jsonl runs/dev-ner
+python -B -m study.reproduce runs/reference --variant ner --device cuda --temperature 76 predict evaluation inputs/ie4ml-evaluation-input.jsonl runs/final-ner
+python -B -m study.reproduce runs/reference --variant both --device cuda --temperature 76 predict evaluation inputs/ie4ml-evaluation-input.jsonl runs/final-ere
+```
+
+Each command verifies the trained weights against the validation recipe,
+checks the input envelope and produces three files.
+
+* `predictions.jsonl` preserves the input article order, sentence boundaries
+  and original tokens.
+* `predictions.zip` contains that single file at the archive root. Submit to
+  the matching track and phase. NER intentionally uses empty relation lists.
+* `receipt.json` records the input and output digests, model identities,
+  operating points and execution settings.
+
+The code rejects nonempty annotations, duplicate document IDs, mismatched
+phase sizes, offsets outside the sentence, unknown labels and edges with
+missing endpoints. It makes no submission or login requests. Keep the
+organizer inputs and predictions out of the public repository.
+
+## Where to look
+
+* [Token windows](paperweft/windows.py) assign one supervised core to each
+  input word while retaining context on both sides.
+* [Phrase selection](paperweft/mentions.py) pools repeated words within a
+  single paper and retains high-confidence phrases.
+* [PairNet](paperweft/pairnet.py) predicts directed relation classes from
+  the word representations, span geometry and endpoint types.
+* [Relation trees](docs/links.md) describe the complementary CPU model and
+  earlier fixed-mention experiments.
+* [Validation](study/check_pairnet.py) searches a declared grid and checks
+  the selected recipe with the same decoder used for uploads.

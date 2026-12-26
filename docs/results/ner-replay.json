@@ -1,0 +1,28 @@
+{
+  "split": "GSAP-ERE labelled validation",
+  "task": "NER",
+  "documents": 10,
+  "recipe": "b802857af8291aa8f487b6aed4444973771ccd7f1d66b87cd585846a2c08570f",
+  "metrics": {
+    "ner": {
+      "tp": 5254,
+      "proposed": 6851,
+      "gold": 6717,
+      "precision": 0.7668953437454387,
+      "recall": 0.7821944320381122,
+      "f1": 0.7744693396226415
+    },
+    "ner_exact": {
+      "tp": 4713,
+      "proposed": 6851,
+      "gold": 6717,
+      "precision": 0.6879287695226974,
+      "recall": 0.7016525234479678,
+      "f1": 0.6947228773584906
+    }
+  },
+  "device": "cuda",
+  "batch": 6,
+  "chunk": 10,
+  "threads": 1
+}

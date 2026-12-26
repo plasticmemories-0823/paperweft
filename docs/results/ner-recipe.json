@@ -1,0 +1,18 @@
+{
+  "task": "NER",
+  "protocol": "IE4ML phrase peaks 1",
+  "taggers": [
+    "f93c5cd29823bd7cc2816642dd39cf5afb872fab7a7d94ea6e050d66caebe9ca",
+    "e4fcc65b1b02fa6dad3f0a68c9e6cf29b14e8d8edd195edb744baea27cde4716"
+  ],
+  "limits": {
+    "cut": 0.21,
+    "begin": 0.8,
+    "retain": 0.36,
+    "consistency": 0.15
+  },
+  "mentions": {
+    "peak": true,
+    "consistency": 0.15
+  }
+}

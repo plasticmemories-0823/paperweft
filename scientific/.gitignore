@@ -1,0 +1,16 @@
+# Model files and local task inputs stay out of version control.
+/base/
+/work/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.npz
+*.npy
+*.zip
+*.jsonl
+*.log
+*.pyc
+__pycache__/
+.env*
+.venv/

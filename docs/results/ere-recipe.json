@@ -1,0 +1,25 @@
+{
+  "taggers": [
+    "f93c5cd29823bd7cc2816642dd39cf5afb872fab7a7d94ea6e050d66caebe9ca",
+    "e4fcc65b1b02fa6dad3f0a68c9e6cf29b14e8d8edd195edb744baea27cde4716"
+  ],
+  "encoders": [
+    "c8216143049104d025b969b7c224890d76d526629bfa7ebabf5f8343cc2ea087",
+    "2a879293cf1f976c863fdaf2ef0591b39b5fe714c8b9731f5d040cb366216773"
+  ],
+  "relations": "d6906cc2c68be784cf89fc09deb6fe57cf8c46867ee29544696f296c5c7ed1b9",
+  "protocol": "IE4ML validation grid 2",
+  "limits": {
+    "tag_weight": 0.33,
+    "cut": 0.15,
+    "begin": 0.8,
+    "retain": 0.36,
+    "threshold": 0.265,
+    "alpha": 0.68,
+    "exponent": 1.1
+  },
+  "mentions": {
+    "peak": true,
+    "consistency": 0.15
+  }
+}

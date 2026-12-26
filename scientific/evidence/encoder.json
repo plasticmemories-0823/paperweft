@@ -1,0 +1,29 @@
+{
+  "model": "allenai/scibert_scivocab_uncased",
+  "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+  "original": {
+    "config.json": "488e7dbd68e27a38337ecb16358810da6df4226ac3b8880a0fde44bfdc37ccf0",
+    "pytorch_model.bin": "e492944d88ac97dee6baa547671d3c526a3d067676883efb058311f4e5882e1a",
+    "vocab.txt": "f0a650346e51ede8996710f79ba65d83fdb8da05b159f17037b74ba4e3a36c6f"
+  },
+  "converted": "82fb55f8a4886b3151c07208ba08cceee5ac9f47c796e9026c8eafd2ed277787",
+  "all_fp32_finite": true,
+  "inputs": 208,
+  "column_major": 74,
+  "encoder_tensors": 197,
+  "omitted": [
+    "bert.pooler.dense.bias",
+    "bert.pooler.dense.weight",
+    "cls.predictions.bias",
+    "cls.predictions.decoder.bias",
+    "cls.predictions.decoder.weight",
+    "cls.predictions.transform.LayerNorm.bias",
+    "cls.predictions.transform.LayerNorm.weight",
+    "cls.predictions.transform.dense.bias",
+    "cls.predictions.transform.dense.weight",
+    "cls.seq_relationship.bias",
+    "cls.seq_relationship.weight"
+  ],
+  "parameters": 109327872,
+  "roundtrip": true
+}

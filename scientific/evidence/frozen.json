@@ -1,0 +1,59 @@
+{
+  "design": {
+    "seed": 3671,
+    "epochs": 4,
+    "batch": 6,
+    "lr": 2.9e-05,
+    "head": 0.00052,
+    "width": 384,
+    "margin": 40,
+    "shifts": [
+      0,
+      151
+    ],
+    "candidate_weight": 0.3333333333333333,
+    "task_tags": 20,
+    "criterion": "final fixed epoch"
+  },
+  "base": {
+    "model": "allenai/scibert_scivocab_uncased",
+    "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+    "original": {
+      "config.json": "488e7dbd68e27a38337ecb16358810da6df4226ac3b8880a0fde44bfdc37ccf0",
+      "pytorch_model.bin": "e492944d88ac97dee6baa547671d3c526a3d067676883efb058311f4e5882e1a",
+      "vocab.txt": "f0a650346e51ede8996710f79ba65d83fdb8da05b159f17037b74ba4e3a36c6f"
+    }
+  },
+  "sources": {
+    "scibranch/__init__.py": "3c75d71517f29666ae97395a9098791bbcbd9aa4f0c3925fe387fa8de38c3721",
+    "scibranch/assets.py": "75a5073a73e5a722d687791419a830f04f34869cc84de2c81a98a6e64ff49303",
+    "scibranch/convert.py": "c260124bc93630ee285784b7b42db0d451de39affceb646a5f3ba340fadc1dad",
+    "scibranch/provenance.py": "dd7910f7df84056a2697b88b8da0e1eef52e3a6177d7739093ed17fd4bafe099",
+    "scibranch/wordpiece.py": "ff44455fe36845bb5706af73ad5fd563eca183bb8f2911b12e57222725194a2f",
+    "scibranch/safety.py": "0b3b165e843578ba9f8eff2be3807ed079611f1b25acca724da1cd89694d1e38",
+    "scibranch/reader.py": "19865cfae492a2b5600063dcba4042130c04b83a3dfa4d8e9607a462903dd55a",
+    "scibranch/train.py": "66764bd611900b2f782285a9d9a361e7ed16ebe9ad9774721cfbd72f8c091fea",
+    "paperweft/windows.py": "990481b21cb08038fbfe41d829f5b8c43214f0186bf1ab577473276529b92d58",
+    "paperweft/reader.py": "c418f4e0d606a5b1d855564dffc1d8f14cbe7ca412c816c4c4daef66ae3f28f1",
+    "study/fit_reader.py": "96d057873b10706cfa362cbfa8572273c3478d7bfb4392363fbbcf7ac6f72764",
+    "PROTOCOL.md": "f367b274c7fd556ffd3315754898fa30de939adc6f7f1f84817c93173405ccf7"
+  },
+  "data": {
+    "train.jsonl": "6d96539b482b4ca5ab8cc9c2d25f2158daf73cd2ebbffd9907a713ab203ec7a8",
+    "dev.jsonl": "4c490a9e1705dc6b46f267059027739a2a22b9dd6bf90bf4b20ef60f715ba76e",
+    "vocabulary.json": "06b3c4ead6b5cfd05276955b66ddb5ef4754ad5e534de556e9eeabfd1909b0a1"
+  },
+  "recipes": {
+    "ner": "b802857af8291aa8f487b6aed4444973771ccd7f1d66b87cd585846a2c08570f",
+    "ere": "d10a59dacd70b6f6f4f6fd851f6784cb1e7283d6af4f46c00a73f051e760b398"
+  },
+  "controls": {
+    "ner": 0.7744693396226415,
+    "ere": 0.4809588833257472
+  },
+  "encoder_manifest": "e95679a75da6257b6ef18ecae9fa575ee855872341be26465eb15beb416468c1",
+  "windows_manifest": "7cf8a1bc1a79cceaed77d23269e9ae6babfd3ce8d25d4b5af6451a8b39f52422",
+  "torch": "2.8.0+cu128",
+  "transformers": "5.14.1",
+  "numpy": "2.3.5"
+}

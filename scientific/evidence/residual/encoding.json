@@ -1,0 +1,53 @@
+{
+  "preflight": {
+    "free_ram_mib": 5226,
+    "free_vram_mib": 6765,
+    "temperature_c": 43.78,
+    "utilization_percent": 3.0
+  },
+  "launch": {
+    "free_ram_mib": 4648,
+    "free_vram_mib": 6765,
+    "temperature_c": 44.18,
+    "utilization_percent": 1.0
+  },
+  "source": "GSAP-ERE, ten labelled validation papers",
+  "rows": 76423,
+  "batch": 6,
+  "chunk": 10,
+  "device": "cuda",
+  "threads": 1,
+  "recipe": "d10a59dacd70b6f6f4f6fd851f6784cb1e7283d6af4f46c00a73f051e760b398",
+  "third_reader": "041475b4179370bb2a4cf5b11af2201bd2dd77f09419ce3440f6dc050d99e3ea",
+  "context_readers": [
+    "c8216143049104d025b969b7c224890d76d526629bfa7ebabf5f8343cc2ea087",
+    "2a879293cf1f976c863fdaf2ef0591b39b5fe714c8b9731f5d040cb366216773"
+  ],
+  "previous_taggers": [
+    "f93c5cd29823bd7cc2816642dd39cf5afb872fab7a7d94ea6e050d66caebe9ca",
+    "e4fcc65b1b02fa6dad3f0a68c9e6cf29b14e8d8edd195edb744baea27cde4716"
+  ],
+  "lock": "356ad8bde06abc1defa58962e1b0867bd2d2aed6600921b678a4039db5af0db8",
+  "backbone_calls": 396,
+  "domain_difference": 0.0,
+  "watch": {
+    "temperature_checks": 300,
+    "cooling_intervals": 3,
+    "sampled_max_c": 75.05,
+    "available_before_batches_mib": 3429
+  },
+  "minimum_active_ram_mib": 3429,
+  "files": {
+    "original.npy": "e898c527eb52520ce08062e31dcf903a8822838d91e0654b198d126636b5880a",
+    "scientific.npy": "64f641108d6e38da6604cd5128e2b20b50c528d9c3dc135d787c8ad32ef620b2",
+    "context0.npy": "a7ec31704198f75ba027007479daad85a8a044d361aabac5cb578e70a2dca16f",
+    "latent0-0.npy": "851a03f59f099f38f7057ea0b0dc593cb5a51c30bd35925621c79a3396552df6",
+    "latent0-1.npy": "9d22de08255707055c50f4d838dc8a04d3a10e314d4fd499a1d340499aefdbd6",
+    "context1.npy": "7cdeab65f4c2bede15b4a355d39ff34da5406a4b3fcf733d0739ce278e2108b5",
+    "latent1-0.npy": "23419d2fcc3498ef269da1fefd1b1bd8ef2227719528a89c3ef78b082421f46d",
+    "latent1-1.npy": "08cb0d37fe4f31b7136b5865ce780d434521e6786835b1d287039a3aeab89767"
+  },
+  "peak_rss_mib": 3092.0,
+  "peak_vram_allocated_mib": 882,
+  "wall_s": 59.55
+}

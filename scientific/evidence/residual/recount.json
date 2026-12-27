@@ -1,0 +1,64 @@
+{
+  "cached": {
+    "revision": 2,
+    "mode": "cached",
+    "source": "9b4d13664d07423955a91fc99ce1392d6add1b8efda25a70a0d6d5b9670e2b07",
+    "method": "Independent linear assignment versus maximum-cardinality matching",
+    "agrees": true,
+    "preserved_all_baseline_edges": true,
+    "preserved_endpoint_types": true,
+    "all_self_edges_have_two_distinct_types": true,
+    "no_duplicate_pairs": true,
+    "self_edges": {
+      "original": 193,
+      "residual": 222,
+      "standalone_only": 208,
+      "ungated": 222
+    },
+    "decisions": 160,
+    "added_by_article": [
+      0,
+      15,
+      15,
+      39,
+      20,
+      16,
+      19,
+      16,
+      22,
+      86
+    ],
+    "added_total": 248
+  },
+  "fresh": {
+    "revision": 2,
+    "mode": "fresh",
+    "source": "489ece6fd5b7c8b5808a5216f828cd8db225a72d378a86a6fa5567819d568ad0",
+    "method": "Independent linear assignment versus maximum-cardinality matching",
+    "agrees": true,
+    "preserved_all_baseline_edges": true,
+    "preserved_endpoint_types": true,
+    "all_self_edges_have_two_distinct_types": true,
+    "no_duplicate_pairs": true,
+    "self_edges": {
+      "original": 193,
+      "residual": 222,
+      "standalone_only": 207,
+      "ungated": 222
+    },
+    "decisions": 160,
+    "added_by_article": [
+      0,
+      15,
+      15,
+      39,
+      20,
+      16,
+      19,
+      17,
+      22,
+      85
+    ],
+    "added_total": 248
+  }
+}

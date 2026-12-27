@@ -13,7 +13,8 @@ per document.
 | [GSAP-ERE](https://doi.org/10.60914/c4c1d-s0587) by Otto et al., distributed via BERD | 80 labelled training articles, 551,842 tokens. Fit all task-specific weights. |
 | GSAP-ERE `dev.jsonl` | 10 labelled validation articles, 76,423 tokens. Choose checkpoints and decision rules. |
 | [GSAP vocabulary](https://github.com/ottowg/gsap-ere/blob/main/vocabulary.json) | Convert released integer token IDs to strings. |
-| [answerdotai/ModernBERT-base](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8) | Tokenizer, configuration and pretrained encoder weights at revision `8949b909ec900327062f0ebf497f51aef5e6f0c8`. Each neural model starts from this checkpoint. |
+| [answerdotai/ModernBERT-base](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8) | Initial tokenizer, configuration and pretrained weights for both original taggers and both relation encoders. |
+| [allenai/scibert_scivocab_uncased](https://huggingface.co/allenai/scibert_scivocab_uncased/tree/24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1) | WordPiece vocabulary and weights for the third tagger. The [conversion checks](../scientific/EXPERIMENT.md#source-and-permissions) verify this separate resource. |
 | [IE4ML inputs](https://www.codabench.org/competitions/18734/) | Inference on ten unlabelled development papers or 28 unlabelled evaluation papers for their respective phases. |
 
 The [asset list](../study/assets.py) and [encoder manifest](../paperweft/windows.py)
@@ -92,6 +93,14 @@ revise annotations.
    A self-edge needs two different entity types. A retained edge recovers its
    endpoint mentions. Additional overlapping mentions of that type are
    suppressed. All output indices are global, inclusive token offsets.
+8. **Second graph.** The [scientific reader](../scientific/README.md)
+   contributes one third of the token score for standalone entity
+   recognition. We construct another graph on those entities. We keep
+   the earlier predictions and add only compatible pairs supported by
+   at least two relation classifiers. A self-edge must keep two distinct
+   entity types even when an overlapping mention is already linked.
+   The [protocol and evidence](../scientific/RESIDUAL.md) describe the
+   control, the unsuccessful direct mixture and the two-graph comparison.
 
 ## Training and selection
 

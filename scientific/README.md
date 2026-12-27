@@ -10,6 +10,11 @@ segmentations.
 
 [Independent retraining](RETRAINED.md) · [Reproduction and inference](EXPERIMENT.md) · [Fixed protocol](PROTOCOL.md) · [Audit](evidence/audit.json)
 
+The [second-graph experiment](RESIDUAL.md) uses these word scores in a
+separate proposal step. It leaves the first relation graph intact and
+adds compatible edges. On the same ten validation papers, typed overlap
+F1 was 0.484574 with that rule and 0.480959 with the original graph.
+
 ## Paired experiment
 
 Each row uses all ten labelled GSAP-ERE validation articles. The
@@ -23,7 +28,7 @@ required checkpoint and uses GPU batches of six windows.
 | RE+ with typed endpoints, original pair | **0.480959** | **0.418449** | Reference |
 | RE+ with typed endpoints, additional reader | 0.479562 | 0.415742 | 3, 0, 7 |
 
-**Use the additional reader for NER only.** There were 5,340 partial
+**Direct mixing helped only the standalone NER task.** There were 5,340 partial
 matches among 6,927 proposals. The old decoder had 5,254 partial matches
 among 6,851 proposals. The 86 extra correct mentions and 10 fewer incorrect
 mentions led to an F1 gain of 0.008292. The exact-match count increased by
@@ -35,10 +40,11 @@ of **[−0.000766, +0.013039]**, which includes zero. Earlier decoder selection
 also used these ten articles. Evidence on more papers is needed to
 establish generalization.
 
-The relation track lost seven matches and made ten fewer predictions.
-Its gain under each single-article omission remained negative. Preserve the
-original relationship model and its original taggers. The standalone
-scientific inference program emits only NER entities.
+The directly mixed relation graph lost seven matches and made ten fewer
+predictions. The effect remained negative under every single-article
+omission. The two-graph method therefore retains the original taggers for
+the first graph. The standalone scientific inference program continues to
+emit only NER entities.
 
 ## Do the readers complement each other?
 

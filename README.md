@@ -10,27 +10,40 @@ This repository implements both [IE4ML 2027](https://www.codabench.org/competiti
 tasks. It includes the training code, validation protocol, offline inference
 and submission checker. The [system description](docs/system.md) explains the
 models and external resources. The [validation report](docs/validation.md)
-describes the original system. The [SciBERT experiment](scientific/README.md)
-tests the same change on both tasks and explains why we kept it only for NER.
+describes the original system. A [third token reader](scientific/README.md)
+helped entity recognition but hurt relation extraction when blended directly.
+The [second graph](scientific/RESIDUAL.md) uses its entities to suggest
+relationships while keeping all the original edges.
 
 | Frozen deployment replay on GSAP-ERE validation | Overlap F1 | Exact F1 |
 | --- | ---: | ---: |
 | [Named entities, two original taggers](docs/results/ner-replay.json) | 0.77447 | 0.69472 |
 | [Named entities, two original taggers plus SciBERT](scientific/evidence/replay.json) | **0.78276** | **0.70874** |
-| [Relations with typed endpoints](docs/results/ere-replay.json) | 0.48096 | 0.41845 |
+| [Relations with typed endpoints, original graph](docs/results/ere-replay.json) | 0.48096 | 0.41845 |
+| [Relations with typed endpoints, two graphs](scientific/evidence/residual/fresh.json) | **0.48457** | 0.41848 |
 
-These are local validation scores from the complete inference path. Each
-replay used the original article tokens and reloaded every required model.
+These are local results on ten labelled validation papers. The encoders
+were reloaded and run on the original article tokens. We retained those
+CUDA outputs for the paired comparison of the two graph decoders on CPU.
 The three-reader NER model found 86 more overlapping mentions and made ten
 fewer false detections. It improved overlap F1 on nine of ten papers. The
 [paired 95% interval](scientific/evidence/audit.json) for the change includes
-zero. On the relation task the same change reduced overlap F1 to 0.47956.
+zero. Directly blending the same reader into the relation task reduced
+overlap F1 to 0.47956. The second graph added 248 relations and 72 matches.
+It helped six papers, tied one and hurt three. The [paired 95% interval for
+the gain](scientific/RESIDUAL.md#paired-validation) also includes zero.
+
+On the separate [IE4ML development board](https://www.codabench.org/competitions/18734/#/results-tab)
+the entity-only submissions scored 0.8034 with two readers and 0.8102
+with three. Those runs covered ten unlabelled competition inputs.
+The 28-paper evaluation phase has a separate ranking.
 
 | Goal | Start here |
 | --- | --- |
 | Reproduce NER from newly trained checkpoints | [Independent training and inference](scientific/RETRAINED.md) |
 | Inspect or replay the frozen NER pipeline | [Original experiment](scientific/EXPERIMENT.md) |
-| Reproduce relation extraction or the original NER control | [Base experiment](#reproduce-the-experiment) |
+| Compare both relation graphs on your own models | [Joint extraction replay](scientific/RESIDUAL.md#reproduce-locally) |
+| Reproduce the original relation or entity control | [Base experiment](#reproduce-the-experiment) |
 
 ## Resources and development assistance
 
@@ -65,7 +78,13 @@ flowchart LR
     G --> I[Lexical tree ensemble]
     H --> J[Confidence-weighted edge selection]
     I --> J
-    J --> K[Entities and relations for ERE]
+    E --> L[Second set of span pairs]
+    F --> M[Check directed labels on those pairs]
+    L --> M
+    I --> M
+    M --> N[Require agreement and reject conflicts]
+    J --> N
+    N --> K[Original relations plus compatible additions]
 ```
 
 ## Why a phrase needs two thresholds
@@ -168,7 +187,26 @@ signed URLs belong in source control.
 ## Create an upload
 
 For **three-reader NER**, follow the [paired audit and NER entry point](scientific/EXPERIMENT.md#standalone-ner-replay).
-For the **two-reader NER control** or **joint ERE**, use the commands below.
+For **two-graph ERE**, the [relation entry point](scientific/RESIDUAL.md#reproduce-locally)
+supports `validation` and `tokens` with independently trained checkpoints.
+The archive modes check the exact weights, recipes, source files and
+evidence used in our original CUDA replay. The repository contains no
+trained weights.
+
+For that original ERE run, start in `scientific` with the environment,
+`$old` directory layout and `$readers` arguments from the relation example.
+Point the model directories at the original checkpoints. Place the
+organizer's 28-paper input under `inputs` at the repository root.
+
+```powershell
+$models = @("$old/base","$old/links",'work/base','work/sci','../docs/results','evidence/frozen.json')
+python -B -m residual.run evaluation ../inputs/ie4ml-evaluation-input.jsonl @models work/final-ere @readers --device cuda --evidence evidence
+```
+
+### Reproducing the original controls
+
+The following commands run the **two-reader NER control** and
+**single-graph ERE control** from the repository root.
 
 Supply the unlabelled input ZIP or JSONL from the relevant CodaBench phase.
 These examples use the entity-only decoder for NER and the joint decoder

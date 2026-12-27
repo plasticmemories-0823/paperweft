@@ -10,6 +10,11 @@ segmentations.
 
 [Independent retraining](RETRAINED.md) · [Reproduction and inference](EXPERIMENT.md) · [Fixed protocol](PROTOCOL.md) · [Audit](evidence/audit.json)
 
+A [boundary decoder](anchor/README.md) measures disagreement among these
+readers. It protects well-supported words, chooses compatible boundaries
+and removes some low-confidence proposals. On the same validation inputs
+it raised overlap F1 from 0.782762 to 0.787562. This changes NER only.
+
 The [second-graph experiment](RESIDUAL.md) uses these word scores in a
 separate proposal step. It leaves the first relation graph intact and
 adds compatible edges. On the same ten validation papers, typed overlap

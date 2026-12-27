@@ -13,12 +13,15 @@ models and external resources. The [validation report](docs/validation.md)
 describes the original system. A [third token reader](scientific/README.md)
 helped entity recognition but hurt relation extraction when blended directly.
 The [second graph](scientific/RESIDUAL.md) uses its entities to suggest
-relationships while keeping all the original edges.
+relationships while keeping all the original edges. For the entity-only task,
+[reader agreement](scientific/anchor/README.md) also helps decide which
+boundaries to adjust and which low-confidence mentions to drop.
 
 | Frozen deployment replay on GSAP-ERE validation | Overlap F1 | Exact F1 |
 | --- | ---: | ---: |
 | [Named entities, two original taggers](docs/results/ner-replay.json) | 0.77447 | 0.69472 |
-| [Named entities, two original taggers plus SciBERT](scientific/evidence/replay.json) | **0.78276** | **0.70874** |
+| [Named entities, two original taggers plus SciBERT](scientific/evidence/replay.json) | 0.78276 | 0.70874 |
+| [Named entities, protected boundaries](scientific/evidence/anchor-validation.json) | **0.78756** | **0.71941** |
 | [Relations with typed endpoints, original graph](docs/results/ere-replay.json) | 0.48096 | 0.41845 |
 | [Relations with typed endpoints, two graphs](scientific/evidence/residual/fresh.json) | **0.48457** | 0.41848 |
 
@@ -33,6 +36,11 @@ overlap F1 to 0.47956. The second graph added 248 relations and 72 matches.
 It helped six papers, tied one and hurt three. The [paired 95% interval for
 the gain](scientific/RESIDUAL.md#paired-validation) also includes zero.
 
+Compared with the same three readers, boundary calibration made 174 fewer
+false detections while losing 59 true matches. It improved overlap F1 on
+seven papers. [Per-article checks](scientific/anchor/README.md#validate-the-deployment-and-package-ner-output)
+include an independent control replay and a leave-one-out comparison.
+
 On the separate [IE4ML development board](https://www.codabench.org/competitions/18734/#/results-tab)
 the entity-only submissions scored 0.8034 with two readers and 0.8102
 with three. Those runs covered ten unlabelled competition inputs.
@@ -40,6 +48,7 @@ The 28-paper evaluation phase has a separate ranking.
 
 | Goal | Start here |
 | --- | --- |
+| Rebuild the calibrated boundary model | [Held-out training and NER deployment](scientific/anchor/README.md) |
 | Reproduce NER from newly trained checkpoints | [Independent training and inference](scientific/RETRAINED.md) |
 | Inspect or replay the frozen NER pipeline | [Original experiment](scientific/EXPERIMENT.md) |
 | Compare both relation graphs on your own models | [Joint extraction replay](scientific/RESIDUAL.md#reproduce-locally) |
@@ -186,6 +195,7 @@ signed URLs belong in source control.
 
 ## Create an upload
 
+For **calibrated NER**, follow the [boundary decoder instructions](scientific/anchor/README.md#validate-the-deployment-and-package-ner-output).
 For **three-reader NER**, follow the [paired audit and NER entry point](scientific/EXPERIMENT.md#standalone-ner-replay).
 For **two-graph ERE**, the [relation entry point](scientific/RESIDUAL.md#reproduce-locally)
 supports `validation` and `tokens` with independently trained checkpoints.

@@ -128,7 +128,8 @@ python -B -m scibranch.ner $data "$old/base" base work/reader3671 "$recipes/ner-
 
 Only an NER branch that passes the paired audit is eligible for the
 unlabelled input path. A participant may then replace `$data` with the
-organizer's authorized input ZIP, change the phase to `development` or
-`evaluation`, and specify another unused output directory. The command
+organizer's authorized input ZIP, change the phase to `development`
+and specify another unused output directory. The 20-paper evaluation
+release uses the [paired driver](EVALUATION.md). The command
 builds and validates a ZIP locally. No part of this code uploads a file.
 The ERE command, tree weights and relation models remain unchanged.

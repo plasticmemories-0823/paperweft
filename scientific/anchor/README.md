@@ -201,8 +201,8 @@ python -B -m scientific.anchor_ner $env:IE4ML_NER_INPUT @encoders work/anchor-de
 
 The second command writes `predictions.zip` locally. It requires the
 matching validation receipt and a previously eligible three-reader audit.
-Use `--phase evaluation` with new authorized evaluation inputs and a new
-output directory for the later phase. There is no upload step. The frozen
+For the 20 evaluation papers, use the [paired driver](../EVALUATION.md).
+The single-track command expects a different count. The frozen
 audit checks historical model identities and scores. For a fresh fit
 that differs from the original control, use the independent `extract`
 example above and measure it on labelled validation data.

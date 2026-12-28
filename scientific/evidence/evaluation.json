@@ -1,0 +1,32 @@
+{
+  "phase": "evaluation",
+  "date_utc": "2026-12-28",
+  "papers": 20,
+  "sentences": 3966,
+  "tokens": 107309,
+  "blank_tokens": 121,
+  "driver_sha256": "0f2a61398c54aea4cda325e22dfa6ef41b1caf95d428ae3f1bb3036415fa448a",
+  "block_size": 10,
+  "batch_size": 6,
+  "tracks": {
+    "NER": {
+      "submission": 1199563,
+      "ner_partial_f1": 0.714,
+      "input_archive_sha256": "241db1bed693d7a906e92149d41146336df4e7884512daa652f42b8608332a79",
+      "output_archive_sha256": "72781175a7befd1411d6224ad1bea9396e67c5c0a14c3890fd6a03002933200d",
+      "output_jsonl_sha256": "db0ff2b79f39d5c6b8947de872401211c04762d5c4c3cb7a1c966ddd1789c294",
+      "entities": 11324,
+      "relations": 0
+    },
+    "ERE": {
+      "submission": 1199564,
+      "re_plus_partial_f1": 0.4137,
+      "input_archive_sha256": "8ee801e2fd6a38c311610047bd98bb2f6ea7cf7883f9af56c2a6f90102d28cfd",
+      "output_archive_sha256": "0cfa4147f4111822a7b48dbad4873d9652f8a0d62338e7ca78212648e1255665",
+      "output_jsonl_sha256": "af3d214906c75d1f4cf17d96ab3afb56ff1bd319b7a7ce3a67e89de781f14c5a",
+      "entities": 12211,
+      "relations": 5822
+    }
+  },
+  "input_jsonl_sha256": "cd8b2040178877f1a9a7d31f83f52a50e36d6fc5072ad6135470a72b4ca1e74c"
+}

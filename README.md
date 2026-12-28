@@ -43,8 +43,12 @@ include an independent control replay and a leave-one-out comparison.
 
 On the separate [IE4ML development board](https://www.codabench.org/competitions/18734/#/results-tab)
 the entity-only submissions scored 0.8034 with two readers and 0.8102
-with three. Those runs covered ten unlabelled competition inputs.
-The 28-paper evaluation phase has a separate ranking.
+with three and 0.8175 with calibrated boundaries. The two-graph ERE
+submission scored 0.4868. Those runs covered ten development inputs.
+
+The [paired evaluation driver](scientific/EVALUATION.md) processes the
+20 articles in the released evaluation set. Its first CodaBench run
+scored **0.7140** on NER and **0.4137** on typed relations (RE+ partial F1).
 
 | Goal | Start here |
 | --- | --- |
@@ -117,8 +121,7 @@ with two fixed taggers gave the following local scores.
 These rows isolate entity decoding on cached validation outputs. Reloading the
 two models and running the complete NER entry point on the same papers gave
 **0.77447 overlap F1** and **0.69472 exact F1**. The operating points were
-explored on these papers. Final competition scores require separate evaluation
-on the organizers' 28 unseen articles.
+explored on these papers. Competition results use a separate set of 20 articles.
 
 ## Reproduce the experiment
 
@@ -195,38 +198,25 @@ signed URLs belong in source control.
 
 ## Create an upload
 
-For **calibrated NER**, follow the [boundary decoder instructions](scientific/anchor/README.md#validate-the-deployment-and-package-ner-output).
-For **three-reader NER**, follow the [paired audit and NER entry point](scientific/EXPERIMENT.md#standalone-ner-replay).
-For **two-graph ERE**, the [relation entry point](scientific/RESIDUAL.md#reproduce-locally)
-supports `validation` and `tokens` with independently trained checkpoints.
-The archive modes check the exact weights, recipes, source files and
-evidence used in our original CUDA replay. The repository contains no
-trained weights.
+For the released **20-paper evaluation**, use the
+[paired driver and instructions](scientific/EVALUATION.md). This driver
+checks both input digests, loads the original validation evidence and
+writes separate archives for the two tasks. The earlier single-track
+commands used an anticipated set size of 28 and reject this release.
 
-For that original ERE run, start in `scientific` with the environment,
-`$old` directory layout and `$readers` arguments from the relation example.
-Point the model directories at the original checkpoints. Place the
-organizer's 28-paper input under `inputs` at the repository root.
-
-```powershell
-$models = @("$old/base","$old/links",'work/base','work/sci','../docs/results','evidence/frozen.json')
-python -B -m residual.run evaluation ../inputs/ie4ml-evaluation-input.jsonl @models work/final-ere @readers --device cuda --evidence evidence
-```
+For independently trained models, see [entity inference](scientific/anchor/README.md)
+and [joint inference](scientific/RESIDUAL.md#reproduce-locally). The
+repository contains no trained weights.
 
 ### Reproducing the original controls
 
-The following commands run the **two-reader NER control** and
-**single-graph ERE control** from the repository root.
-
-Supply the unlabelled input ZIP or JSONL from the relevant CodaBench phase.
-These examples use the entity-only decoder for NER and the joint decoder
-for ERE. The joint variant must match the training run. Choose a fresh output
-directory for each phase.
+The following commands exercise the **two-reader NER control** and
+**single-graph ERE control** on the ten-paper development input. Run them
+from the repository root. Choose a fresh output directory for each run.
 
 ```sh
 python -B -m study.reproduce runs/reference --variant ner --device cuda --temperature 76 predict development inputs/ie4ml-development-input.jsonl runs/dev-ner
-python -B -m study.reproduce runs/reference --variant ner --device cuda --temperature 76 predict evaluation inputs/ie4ml-evaluation-input.jsonl runs/final-ner
-python -B -m study.reproduce runs/reference --variant both --device cuda --temperature 76 predict evaluation inputs/ie4ml-evaluation-input.jsonl runs/final-ere
+python -B -m study.reproduce runs/reference --variant both --device cuda --temperature 76 predict development inputs/ie4ml-development-input.jsonl runs/dev-ere
 ```
 
 Each command verifies the trained weights against the validation recipe,

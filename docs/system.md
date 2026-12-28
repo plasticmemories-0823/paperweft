@@ -15,7 +15,7 @@ per document.
 | [GSAP vocabulary](https://github.com/ottowg/gsap-ere/blob/main/vocabulary.json) | Convert released integer token IDs to strings. |
 | [answerdotai/ModernBERT-base](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8) | Initial tokenizer, configuration and pretrained weights for both original taggers and both relation encoders. |
 | [allenai/scibert_scivocab_uncased](https://huggingface.co/allenai/scibert_scivocab_uncased/tree/24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1) | WordPiece vocabulary and weights for the third tagger. The [conversion checks](../scientific/EXPERIMENT.md#source-and-permissions) verify this separate resource. |
-| [IE4ML inputs](https://www.codabench.org/competitions/18734/) | Inference on ten unlabelled development papers or 28 unlabelled evaluation papers for their respective phases. |
+| [IE4ML inputs](https://www.codabench.org/competitions/18734/) | Inference on ten unlabelled development papers or [20 evaluation papers](../scientific/EVALUATION.md) for their respective phases. |
 
 The [asset list](../study/assets.py) and [encoder manifest](../paperweft/windows.py)
 pin each download by SHA-256. Training code accepts only the pinned train and

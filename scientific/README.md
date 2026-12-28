@@ -20,6 +20,9 @@ separate proposal step. It leaves the first relation graph intact and
 adds compatible edges. On the same ten validation papers, typed overlap
 F1 was 0.484574 with that rule and 0.480959 with the original graph.
 
+For the official release of 20 evaluation articles, use the
+[paired evaluation entry point](EVALUATION.md).
+
 ## Paired experiment
 
 Each row uses all ten labelled GSAP-ERE validation articles. The

@@ -165,7 +165,8 @@ The development and evaluation modes are for the authors' original CUDA
 path only. They require the original validated model, matching NER and
 relation evidence, all three plans and the reviewed module versions.
 The original PaperWeft parser accepts the task's ZIP or JSONL input and
-requires 10 or 28 documents respectively. The archive is local. A
+requires 10 or 28 documents respectively. For the released set of 20
+evaluation papers use the [paired driver](EVALUATION.md). A
 synthetic evaluation tested a mixed order of 28 articles in chunks of
 10, 10 and 8, plus rejection of 27 and 29. That test simulated the neural
 emissions and the device and used the real decoder, checks and ZIP writer.

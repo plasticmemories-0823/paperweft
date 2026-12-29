@@ -36,6 +36,11 @@ These scores come from the [evaluation leaderboard](https://www.codabench.org/co
 The board retains each participant's best result. The local
 [validation comparison](README.md) uses ten other papers.
 
+The later [Tether experiment](tether/README.md) adds a reader to the
+wide ERE graph. It has its own paired validation and ERE-only packaging
+command. The results above and the paired command below still describe
+the first evaluation run.
+
 ## Check the format without competition data
 
 Run these commands from the repository root with the

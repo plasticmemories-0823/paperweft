@@ -16,6 +16,8 @@ The [second graph](scientific/RESIDUAL.md) uses its entities to suggest
 relationships while keeping all the original edges. For the entity-only task,
 [reader agreement](scientific/anchor/README.md) also helps decide which
 boundaries to adjust and which low-confidence mentions to drop.
+[Tether](scientific/tether/README.md) lets relations that share a mention
+exchange evidence before the wide graph makes its final decisions.
 
 | Frozen deployment replay on GSAP-ERE validation | Overlap F1 | Exact F1 |
 | --- | ---: | ---: |
@@ -23,7 +25,8 @@ boundaries to adjust and which low-confidence mentions to drop.
 | [Named entities, two original taggers plus SciBERT](scientific/evidence/replay.json) | 0.78276 | 0.70874 |
 | [Named entities, protected boundaries](scientific/evidence/anchor-validation.json) | **0.78756** | **0.71941** |
 | [Relations with typed endpoints, original graph](docs/results/ere-replay.json) | 0.48096 | 0.41845 |
-| [Relations with typed endpoints, two graphs](scientific/evidence/residual/fresh.json) | **0.48457** | 0.41848 |
+| [Relations with typed endpoints, two graphs](scientific/evidence/residual/fresh.json) | 0.48457 | 0.41848 |
+| [Two graphs with Tether](scientific/tether/reference.json) | **0.49431** | **0.42542** |
 
 These are local results on ten labelled validation papers. The encoders
 were reloaded and run on the original article tokens. We retained those
@@ -35,6 +38,12 @@ zero. Directly blending the same reader into the relation task reduced
 overlap F1 to 0.47956. The second graph added 248 relations and 72 matches.
 It helped six papers, tied one and hurt three. The [paired 95% interval for
 the gain](scientific/RESIDUAL.md#paired-validation) also includes zero.
+
+On these same ten papers, Tether found 58 more overlapping relations
+with correctly typed endpoints and proposed 100 more links in total.
+It improved partial RE+ on nine papers. An independent CPU replay of
+the new reader agreed with the GPU on all 16,978 pair decisions and
+produced the same 3,128 final relations using the frozen base emissions.
 
 Compared with the same three readers, boundary calibration made 174 fewer
 false detections while losing 59 true matches. It improved overlap F1 on
@@ -56,6 +65,7 @@ scored **0.7140** on NER and **0.4137** on typed relations (RE+ partial F1).
 | Reproduce NER from newly trained checkpoints | [Independent training and inference](scientific/RETRAINED.md) |
 | Inspect or replay the frozen NER pipeline | [Original experiment](scientific/EXPERIMENT.md) |
 | Compare both relation graphs on your own models | [Joint extraction replay](scientific/RESIDUAL.md#reproduce-locally) |
+| Train the sentence graph reader or audit its gains | [Tether training and evaluation](scientific/tether/README.md) |
 | Reproduce the original relation or entity control | [Base experiment](#reproduce-the-experiment) |
 
 ## Resources and development assistance

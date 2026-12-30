@@ -191,7 +191,13 @@ The first command checks both input digests, the original deployment,
 the additional reader and the paired validation record without running
 inference. The second requires the same code and assets before and after
 inference. CUDA startup checks for BF16, at least 5,600 MiB free video
-memory, at most 62 °C and at most 15% GPU activity. Later checks wait
+memory, at most 62 °C and at most 15% GPU activity. Desktop compositing
+at low clock speeds can exceed that activity threshold. In this case
+the driver also accepts four consecutive samples two seconds apart in
+P5 or P8 with at least 6,500 MiB free, at most 51 °C, at most 72% activity,
+at most 14.5 W and a graphics clock of at most 650 MHz. The receipt records
+all four samples. Unavailable power or clock data disables this option.
+Later checks wait
 for available host memory and cooling. The FP32 reader waits for a sample
 below 62 °C before each batch. These checks sample resource usage and do
 not bound instantaneous peaks. An empty `STOP` file in the output's parent

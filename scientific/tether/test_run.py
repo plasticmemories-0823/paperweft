@@ -18,7 +18,7 @@ import numpy as np
 from scientific import evaluate
 from scientific.test_evaluate import article, proposal
 
-from . import audit, run
+from . import audit, run, runtime
 
 
 class Deployment(unittest.TestCase):
@@ -217,6 +217,75 @@ class Deployment(unittest.TestCase):
         self.assertEqual(
             [entry.args[0] for entry in driver.call_args_list], [self.docs[:10], self.docs[10:]]
         )
+
+
+class DesktopStartup(unittest.TestCase):
+    def test_checks_power_clock_and_available_video_memory(self):
+        values = ["51", "6500", "72", "14.5", "650", "P5"]
+        with patch.object(runtime.subprocess, "check_output") as query:
+            query.return_value = ", ".join(values) + "\n"
+            self.assertEqual(runtime._desktop_sample()["graphics_mhz"], 650)
+            for i, value in enumerate(["52", "6499", "73", "14.6", "651", "P0"]):
+                bad = values.copy()
+                bad[i] = value
+                query.return_value = ",".join(bad)
+                self.assertIsNone(runtime._desktop_sample(), i)
+            for invalid in ("", "N/A", "-1", "nan", "inf", "0"):
+                for i in (0, 1, 3, 4):
+                    bad = values.copy()
+                    bad[i] = invalid
+                    query.return_value = ",".join(bad)
+                    self.assertIsNone(runtime._desktop_sample(), (i, invalid))
+            query.side_effect = OSError("meter missing")
+            self.assertIsNone(runtime._desktop_sample())
+
+    def test_four_consecutive_samples_required(self):
+        with (
+            TemporaryDirectory() as directory,
+            patch("residual.run.preflight", side_effect=RuntimeError("Insufficient GPU headroom")),
+            patch.object(runtime, "_desktop_sample") as light,
+            patch.object(runtime, "Watch") as watch,
+            patch.object(runtime.time, "sleep") as wait,
+        ):
+            light.side_effect = [{"id": 1}, {"id": 2}, None] + [{"id": i} for i in range(4)]
+            gate = runtime.Monitor("cuda", Path(directory))
+            self.assertEqual([v["id"] for v in gate.startup["desktop_samples"]], list(range(4)))
+            self.assertEqual(wait.call_count, 6)
+            watch.return_value.assert_called_once_with(starting=True)
+
+    def test_never_substitutes_for_another_check(self):
+        with (
+            TemporaryDirectory() as directory,
+            patch("residual.run.preflight") as normal,
+            patch.object(runtime, "_desktop_sample") as light,
+            patch.object(runtime, "Watch"),
+        ):
+            normal.return_value = {"utilization_percent": 3.0}
+            self.assertEqual(runtime.Monitor("cuda", Path(directory)).startup, normal.return_value)
+            normal.side_effect = RuntimeError("Select the monitored GPU or CPU")
+            with self.assertRaisesRegex(RuntimeError, "Select the monitored"):
+                runtime.Monitor("cuda", Path(directory))
+            normal.side_effect = RuntimeError("Insufficient GPU headroom")
+            with self.assertRaisesRegex(RuntimeError, "headroom"):
+                runtime.Monitor("cpu", Path(directory))
+            light.assert_not_called()
+
+    def test_still_stops_if_no_reliable_sample(self):
+        with (
+            TemporaryDirectory() as directory,
+            patch("residual.run.preflight", side_effect=RuntimeError("Insufficient GPU headroom")),
+            patch.object(runtime, "_desktop_sample", return_value=None) as sample,
+            patch.object(runtime, "Watch") as watch,
+            patch.object(runtime.time, "sleep"),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "headroom"):
+                runtime.Monitor("cuda", Path(directory))
+            self.assertEqual(sample.call_count, 31)
+            watch.return_value.assert_not_called()
+            (Path(directory) / "STOP").touch()
+            with self.assertRaises(InterruptedError):
+                runtime.Monitor("cuda", Path(directory))
+            self.assertEqual(sample.call_count, 31)
 
 
 class Cooling(unittest.TestCase):
